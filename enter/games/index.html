@@ -266,7 +266,8 @@ class Component extends DCLogic {
     });
 
     const total=cell.games.length; const done=Object.keys(draft).length;
-    const dirty = JSON.stringify(draft)!==JSON.stringify(saved);
+    const sameMap=(a,b)=>{ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>a[k]===b[k]); };
+    const dirty = !sameMap(draft, saved);
     const savedExists = Object.keys(saved).length>0;
     let statusText, sc, sbg, sbd;
     if(this.state.saving){ statusText='Saving…'; sc='oklch(45% 0.09 250)'; sbg='oklch(96% 0.03 250)'; sbd='oklch(88% 0.04 250)'; }
